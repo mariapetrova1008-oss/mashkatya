@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>МашаКатя розклад — автономний</title>
+<meta name="description" content="Рожевий офлайн розклад з котиками, мемами, нотатками та відмітками виконаних завдань. Поставити на головний екран (PWA)." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23ffb6c1'/%3E%3Ctext x='50' y='58' font-size='36' text-anchor='middle' fill='%23fff' font-family='Arial'%3E🐱%3C/text%3E%3C/svg%3E">
+<style>
+:root{--pink:#ffb6c1;--deep-pink:#ff82a9;--bg:#fff0f6;--card:#fff;--muted:#a33}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:linear-gradient(180deg,var(--bg),#ffeef8); color:#333}
+.app{max-width:720px;margin:0 auto;padding:16px}
+.header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.title{font-size:1.6rem;color:var(--deep-pink);font-weight:700}
+.badge{background:linear-gradient(90deg,#fff,#ffeaf2);padding:8px 10px;border-radius:12px;box-shadow:0 4px 14px rgba(255,130,169,0.12);font-size:0.9rem}
+.clock{font-family:monospace;background:#fff;padding:6px 10px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+.meme{display:block;margin:12px auto;border-radius:14px;max-width:100%;height:auto;border:6px solid rgba(255,130,169,0.12)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.btn{background:var(--pink);color:#fff;padding:8px 12px;border-radius:10px;border:0;cursor:pointer;font-weight:600}
+.btn.secondary{background:#fff;color:var(--deep-pink);border:2px solid var(--deep-pink)}
+.selector{padding:8px;border-radius:10px;border:2px solid var(--deep-pink);background:#fff}
+.schedule{margin-top:12px}
+.day-card{background:var(--card);padding:12px;border-radius:14px;margin-bottom:10px;box-shadow:0 8px 24px rgba(255,130,169,0.06)}
+.motivation{font-weight:700;margin-bottom:8px;color:var(--deep-pink);text-align:center}
+.task{display:flex;align-items:center;justify-content:space-between;padding:8px;border-radius:10px;margin:6px 0;background:linear-gradient(90deg,#fff,#fff7fb)}
+.task-left{display:flex;gap:12px;align-items:center}
+.checkbox{width:22px;height:22px;border:2px solid var(--deep-pink);border-radius:6px;display:inline-block;cursor:pointer}
+.checkbox.checked{background:var(--deep-pink);color:#fff;display:flex;align-items:center;justify-content:center}
+.time{font-size:0.85rem;color:#666}
+.task-title{font-size:1rem}
+.note{width:100%;padding:8px;border-radius:10px;border:1px dashed rgba(0,0,0,0.08);margin-top:8px;font-size:0.95rem}
+.add-row{display:flex;gap:8px;margin-top:10px}
+.input{flex:1;padding:8px;border-radius:10px;border:2px solid rgba(255,130,169,0.18)}
+.small{font-size:0.9rem}
+.footer{font-size:0.8rem;color:#666;text-align:center;margin-top:14px}
+.cat{position:absolute;left:8px;bottom:8px;opacity:0.95}
+@media(min-width:760px){.app{padding:24px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div>
+      <div class="title">МашаКатя розклад</div>
+      <div class="small">Рожевий, з котиками і мемами — автономно</div>
+    </div>
+    <div style="text-align:right">
+      <div id="clock" class="clock">--:--:--</div>
+      <div id="date" class="small" style="margin-top:6px"></div>
+    </div>
+  </div>
+
+  <img id="memeImg" class="meme" alt="мем" src="" />
+
+  <div class="controls">
+    <select id="daySelect" class="selector"></select>
+    <button id="prevDay" class="btn secondary">⬅️ День</button>
+    <button id="nextDay" class="btn secondary">День ➡️</button>
+    <button id="refreshMeme" class="btn">Оновити мем</button>
+    <button id="installBtn" class="btn secondary">Встановити (A2HS)</button>
+    <button id="exportBtn" class="btn">Експорт .json</button>
+  </div>
+
+  <div id="scheduleArea" class="schedule"></div>
+
+  <div style="position:relative;height:80px;margin-top:20px">
+    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='58' fill='%23ffbfd1'/%3E%3Ctext x='60' y='70' font-size='48' text-anchor='middle' fill='%23fff'%3E🐾%3C/text%3E%3C/svg%3E" class="cat" width="72" height="72" alt="китик">
+  </div>
+
+  <div class="footer">Цей файл працює офлайн. Всі зміни зберігаються у вашому браузері (localStorage).</div>
+</div>
+
+<script>
+// повний JavaScript код з Canvas 'Index'
+</script>
+</body>
+</html>
